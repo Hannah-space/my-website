@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew install *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(ls /Users/nguyennguyenhanh/Downloads/*.jpg 2>/dev/null | head -5; ls /tmp/*.jpg 2>/dev/null | head -5)",
+      "Bash(cp \"/Users/nguyennguyenhanh/Downloads/Claude organisation/05 - Hình Ảnh/IMG_2345.jpg\" /Users/nguyennguyenhanh/my-website/assets/hero.jpg)"
+    ]
+  }
+}

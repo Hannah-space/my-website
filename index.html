@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Hanh — Digital & Growth Marketer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,700;0,9..40,900&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper:    #F8F5F0;
+      --white:    #FFFFFF;
+      --grey:     #EDEAE4;
+      --ink:      #0a0a0a;
+      --muted:    #6b6b6b;
+      --red:      #C41230;
+      --red-dim:  rgba(196,18,48,0.08);
+      --divider:  rgba(10,10,10,0.1);
+      --serif:    'Playfair Display', serif;
+      --sans:     'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── UTILITY ── */
+    .label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .label-gold { color: var(--red); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 56px;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-name {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 100%; height: 1px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+
+    /* ══════════════════════════════════════
+       SECTION 1 — HERO
+    ══════════════════════════════════════ */
+    #hero {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 40% 60%;
+    }
+
+    /* photo */
+    .hero-photo {
+      position: relative;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(100%) contrast(1.05) brightness(0.95);
+      transition: filter 0.8s ease, transform 10s ease;
+    }
+    #hero:hover .hero-photo img {
+      filter: grayscale(80%) contrast(1.05) brightness(0.95);
+      transform: scale(1.03);
+    }
+
+    /* text */
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 80px 80px 64px;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--red);
+      width: fit-content;
+    }
+
+    .hero-headline {
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.25s forwards;
+    }
+    .hl-serif {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(52px, 5.5vw, 88px);
+      line-height: 0.95;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .hl-italic {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(52px, 5.5vw, 88px);
+      line-height: 1.05;
+      color: var(--red);
+      letter-spacing: -0.01em;
+      margin-top: 4px;
+    }
+
+    .hero-body {
+      margin-top: 32px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 360px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      width: fit-content;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.55s forwards;
+    }
+    .hero-cta::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 100%; height: 1.5px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .hero-cta:hover::after { transform: scaleX(1); }
+    .hero-cta .arrow { transition: transform 0.3s ease; }
+    .hero-cta:hover .arrow { transform: translateX(5px); }
+
+    /* section number watermark */
+    .section-num {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 180px;
+      line-height: 1;
+      color: var(--ink);
+      opacity: 0.06;
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+    }
+    .hero-text .section-num { bottom: 40px; right: 40px; }
+
+
+    /* ══════════════════════════════════════
+       SECTION 2 — IMPACT NUMBERS
+    ══════════════════════════════════════ */
+    #stats {
+      border-top: 3px solid var(--red);
+      border-bottom: 1px solid var(--divider);
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      padding: 64px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-item + .stat-item {
+      border-left: 1px solid var(--divider);
+    }
+    .stat-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 48px;
+      width: 0; height: 1.5px;
+      background: var(--red);
+      transition: width 0.5s ease;
+    }
+    .stat-item:hover::after { width: calc(100% - 96px); }
+
+    .stat-number {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(48px, 5vw, 76px);
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      display: block;
+    }
+    /* the suffix %, +, € */
+    .stat-number em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.65em;
+      color: var(--red);
+      font-weight: 300;
+    }
+
+    .stat-label {
+      margin-top: 14px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 140px;
+    }
+
+
+    /* ══════════════════════════════════════
+       SECTION 3 — WHAT I DO
+    ══════════════════════════════════════ */
+    #skills {
+      padding: 120px 56px 140px;
+      position: relative;
+      overflow: hidden;
+      background: var(--grey);
+      border-top: 1px solid var(--divider);
+    }
+
+    .skills-section-num {
+      top: 40px; left: 40px;
+    }
+
+    .skills-header {
+      margin-bottom: 72px;
+    }
+
+    /* two-column layout */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* staggered skill grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 32px;
+    }
+
+    /* each skill item — plain text, no card */
+    .skill-item {
+      padding-bottom: 48px;
+    }
+    /* stagger offsets — waterfall cascade */
+    .skill-item:nth-child(1) { margin-top: 0; }
+    .skill-item:nth-child(2) { margin-top: 48px; }
+    .skill-item:nth-child(3) { margin-top: 96px; }
+    .skill-item:nth-child(4) { margin-top: 24px; }
+    .skill-item:nth-child(5) { margin-top: 72px; }
+    .skill-item:nth-child(6) { margin-top: 120px; }
+
+    .skill-name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .skill-quote {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--red);
+      line-height: 1.4;
+    }
+
+    .skill-tools {
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* horizontal rule under skill name */
+    .skill-item::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--red);
+      opacity: 0.4;
+      margin-top: 14px;
+      transition: width 0.4s ease, opacity 0.4s ease;
+    }
+    .skill-item:hover::after { width: 48px; opacity: 1; }
+
+    /* demo 2×2 grid */
+    .demo-grid {
+      position: sticky;
+      top: 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .demo-cell {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: rgba(196,18,48,0.03);
+      border: 1px dashed rgba(196,18,48,0.25);
+      transition: border-color 0.3s;
+    }
+    .demo-cell:hover { border-color: rgba(196,18,48,0.6); }
+
+    .demo-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      cursor: zoom-in;
+    }
+    .demo-cell:hover img { transform: scale(1.04); }
+
+    .demo-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    .demo-slot-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(196,18,48,0.4);
+    }
+    .demo-slot-hint {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 12px;
+      color: rgba(15,15,15,0.25);
+    }
+
+    /* tag overlay bottom-left on each cell */
+    .demo-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: rgba(15,15,15,0.55);
+      padding: 4px 8px;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .demo-cell:hover .demo-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ══════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════ */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5,5,5,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .lb-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lb-backdrop img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      transform: scale(0.92);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+      border: 1px solid rgba(196,18,48,0.15);
+    }
+    .lb-backdrop.open img {
+      transform: scale(1);
+    }
+    .lb-close {
+      position: absolute;
+      top: 28px; right: 36px;
+      background: none;
+      border: 1px solid rgba(245,240,232,0.2);
+      color: rgba(245,240,232,0.6);
+      font-size: 16px;
+      width: 44px; height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lb-close:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 4 — CASE STUDIES
+    ══════════════════════════════════════ */
+    #work {
+      padding: 120px 56px 140px;
+      background: var(--white);
+      position: relative;
+      border-top: 1px solid var(--divider);
+    }
+
+    .work-header { margin-bottom: 64px; }
+
+    .work-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 4.5vw, 64px);
+      color: var(--ink);
+      line-height: 1.05;
+    }
+    .work-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--red);
+    }
+
+    /* case study list */
+    .cs-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cs-item {
+      border-top: 1px solid var(--divider);
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 64px;
+      align-items: start;
+      cursor: pointer;
+      transition: background 0.2s, padding-left 0.3s;
+      position: relative;
+    }
+    .cs-item::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: var(--red);
+      transition: width 0.3s ease;
+    }
+    .cs-item.open::before { width: 3px; }
+    .cs-item.open { padding-left: 24px; background: rgba(196,18,48,0.02); }
+    .cs-item:last-child { border-bottom: 1px solid var(--divider); }
+
+    /* left col — meta */
+    .cs-meta { position: relative; }
+
+    .cs-index {
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: 72px;
+      line-height: 1;
+      color: var(--ink);
+      opacity: 0.08;
+      display: block;
+      margin-bottom: -8px;
+    }
+    .cs-year {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .cs-brand {
+      font-family: var(--sans);
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .cs-role {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* right col — content (hidden by default, expands on click) */
+    .cs-content { }
+
+    .cs-challenge-label,
+    .cs-action-label,
+    .cs-result-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .cs-challenge-label { color: var(--muted); }
+    .cs-action-label    { color: var(--ink); }
+    .cs-result-label    { color: var(--red); }
+
+    .cs-challenge-text {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(20px, 2.2vw, 28px);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+    .cs-challenge-text em {
+      font-style: italic;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* expandable body */
+    .cs-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s cubic-bezier(0.16,1,0.3,1);
+    }
+    .cs-item.open .cs-body {
+      grid-template-rows: 1fr;
+    }
+    .cs-body-inner {
+      overflow: hidden;
+    }
+
+    .cs-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding-top: 8px;
+    }
+
+    .cs-actions { }
+    .cs-action-item {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(15,15,15,0.07);
+      display: flex;
+      gap: 12px;
+    }
+    .cs-action-item::before {
+      content: '·';
+      color: var(--red);
+      flex-shrink: 0;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .cs-results { }
+    .cs-result-item {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(18px, 2vw, 24px);
+      color: var(--ink);
+      line-height: 1.2;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(15,15,15,0.07);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .cs-result-item::before {
+      content: '↑';
+      color: var(--red);
+      font-family: var(--sans);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* toggle arrow */
+    .cs-toggle {
+      position: absolute;
+      top: 0; right: 0;
+      font-size: 20px;
+      color: var(--muted);
+      transition: transform 0.4s ease, color 0.2s;
+      line-height: 1;
+      font-family: var(--sans);
+    }
+    .cs-item.open .cs-toggle {
+      transform: rotate(45deg);
+      color: var(--red);
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 5 — ABOUT
+    ══════════════════════════════════════ */
+    #about {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .about-photo {
+      position: relative;
+      overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      transition: filter 0.8s ease;
+    }
+    #about:hover .about-photo img { filter: grayscale(60%) contrast(1.05); }
+
+    .about-text {
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 72px;
+      position: relative;
+      border-top: 3px solid var(--red);
+    }
+
+    .about-num {
+      position: absolute;
+      top: 40px; right: 40px;
+      font-size: 160px !important;
+    }
+
+    .about-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(32px, 3.8vw, 52px);
+      line-height: 1.2;
+      color: var(--paper);
+      border: none;
+      margin: 0 0 36px 0;
+      padding: 0;
+      max-width: 480px;
+    }
+
+    .about-body {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(248,245,240,0.72);
+      max-width: 400px;
+    }
+
+    .about-location {
+      margin-top: 20px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: rgba(245,240,232,0.5);
+      font-weight: 300;
+    }
+
+    .about-langs {
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--red);
+      letter-spacing: 0.08em;
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 6 — TOOLS
+    ══════════════════════════════════════ */
+    #tools {
+      background: #0a0a0a;
+      padding: 120px 56px 140px;
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--red);
+    }
+
+    .tools-header { margin-bottom: 72px; }
+
+    .tools-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: baseline;
+      gap: 40px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(248,245,240,0.08);
+    }
+    .tool-row:last-child { border-bottom: 1px solid rgba(248,245,240,0.08); }
+
+    .tool-cat {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--red);
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+
+    .tool-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: rgba(245,240,232,0.6);
+      border: 1px solid rgba(245,240,232,0.15);
+      padding: 6px 16px;
+      transition: border-color 0.25s, color 0.25s;
+      cursor: default;
+    }
+    .pill:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ══════════════════════════════════════
+       SECTION 7 — CONTACT
+    ══════════════════════════════════════ */
+    #contact {
+      background: #0a0a0a;
+      border-top: 3px solid var(--red);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 56px;
+    }
+
+    .contact-inner {
+      text-align: center;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .contact-heading {
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+    .contact-sans {
+      display: block;
+      font-family: var(--sans);
+      font-weight: 900;
+      font-size: clamp(52px, 7vw, 88px);
+      color: var(--paper);
+      letter-spacing: -0.03em;
+    }
+    .contact-script {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(52px, 7vw, 88px);
+      color: var(--red);
+      letter-spacing: -0.02em;
+    }
+
+    .contact-sub {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.06em;
+      margin-bottom: 52px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .contact-line {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .contact-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+      min-width: 80px;
+      text-align: right;
+    }
+    .contact-value {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--paper);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    a.contact-value:hover { color: var(--red); }
+
+    .contact-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-avatar img {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%);
+      border: 1px solid rgba(196,18,48,0.25);
+    }
+    .contact-sign {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 15px;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════════════
+       LIGHTBOX
+    ══════════════════════════════════════ */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10,10,10,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      transform: scale(0.94);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    #lightbox.open img { transform: scale(1); }
+
+    #lb-close {
+      position: absolute;
+      top: 24px; right: 32px;
+      background: none;
+      border: 1px solid rgba(248,245,240,0.2);
+      color: rgba(248,245,240,0.6);
+      font-size: 16px;
+      width: 44px; height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    #lb-close:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ══════════════════════════════════════
+       SCROLL ANIMATIONS
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* number counter animation */
+    .count-up { transition: color 0.3s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* ══════════════════════════════════════
+       MOBILE
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60vh auto;
+      }
+      .hero-photo { min-height: 60vh; }
+      .hero-text {
+        padding: 48px 28px 72px;
+        grid-row: 2;
+      }
+      .hero-text .section-num { display: none; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(3),
+      .stat-item:nth-child(4) {
+        border-top: 1px solid var(--divider);
+      }
+      .stat-item:nth-child(3) { border-left: none; }
+      .stat-item { padding: 40px 28px; }
+
+      #skills { padding: 80px 24px 100px; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; gap: 0; }
+      .skill-item { margin-top: 0 !important; padding-bottom: 36px; }
+      .demo-slot { position: static; margin-top: 48px; aspect-ratio: 16/9; }
+
+      /* work */
+      #work { padding: 80px 20px 100px; }
+      .work-grid { grid-template-columns: 1fr; gap: 12px; }
+      .work-card:nth-child(4) { margin-left: 0; order: unset; }
+      .work-grid::after { display: none; }
+
+      /* about */
+      #about { grid-template-columns: 1fr; grid-template-rows: 55vh auto; }
+      .about-photo { height: 55vh; }
+      .about-text { padding: 52px 28px 72px; }
+      .about-num { display: none; }
+
+      /* tools */
+      #tools { padding: 80px 24px 100px; }
+      .tool-row { flex-direction: column; gap: 16px; }
+      .tool-cat { min-width: unset; }
+
+      /* contact */
+      #contact { padding: 80px 24px; }
+      .contact-line { flex-direction: column; gap: 4px; align-items: center; }
+      .contact-label { text-align: center; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-name">Nguyen Hanh</span>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#stats">Impact</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ══ SECTION 1: HERO ══ -->
+  <section id="hero">
+
+    <div class="hero-photo">
+      <img
+        src="assets/hero.jpg"
+        alt="Nguyen Hanh in Milan"
+        onerror="this.style.cssText='width:100%;height:100%;display:block;background:linear-gradient(160deg,#d4cfc7 0%,#b8b0a4 100%)'"
+      />
+    </div>
+
+    <div class="hero-text">
+      <span class="section-num">01</span>
+
+      <p class="label hero-eyebrow">
+        Nguyen Nguyen Hanh &nbsp;·&nbsp; Digital &amp; Growth Marketer
+      </p>
+
+      <h1 class="hero-headline">
+        <span class="hl-serif">I don't just</span>
+        <span class="hl-serif">run campaigns.</span>
+        <span class="hl-italic">I grow businesses.</span>
+      </h1>
+
+      <p class="hero-body">
+        International marketer connecting creativity with business
+        strategy — driving revenue, not just reach.<br/>
+        <span style="margin-top:6px;display:inline-block;font-size:13px;letter-spacing:0.06em;">
+          2021–2025 &nbsp;·&nbsp; Vietnam → France
+        </span>
+      </p>
+
+      <a href="#stats" class="hero-cta">
+        See My Work <span class="arrow">→</span>
+      </a>
+    </div>
+
+  </section>
+
+
+  <!-- ══ SECTION 2: IMPACT NUMBERS ══ -->
+  <section id="stats">
+    <div class="stats-grid">
+
+      <div class="stat-item reveal">
+        <span class="stat-number count-up" data-target="200" data-suffix="%">0%</span>
+        <p class="stat-label">Web traffic<br>increase</p>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number count-up" data-target="10000" data-suffix="+">0+</span>
+        <p class="stat-label">Qualified leads<br>in 2 months</p>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number count-up" data-target="50" data-suffix="+">0+</span>
+        <p class="stat-label">Contents<br>created</p>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number">€50<em>K+</em></span>
+        <p class="stat-label">Ad budget<br>managed</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══ SECTION 3: WHAT I DO ══ -->
+  <section id="skills">
+    <span class="section-num skills-section-num" style="position:absolute;">03</span>
+
+    <div class="skills-header reveal">
+      <p class="label label-gold" style="margin-bottom:16px;">What I Do</p>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,56px);line-height:1.1;color:var(--ink);max-width:480px;">
+        Strategy, execution,<br>
+        <em style="font-style:italic;color:var(--red);font-weight:300;">and everything in between.</em>
+      </h2>
+    </div>
+
+    <div class="skills-layout">
+
+      <!-- skill grid -->
+      <div class="skills-grid">
+
+        <div class="skill-item reveal">
+          <p class="skill-name">Growth &amp; Ads</p>
+          <p class="skill-quote">"I make budgets work"</p>
+          <p class="skill-tools">Google · Meta · TikTok Ads</p>
+        </div>
+
+        <div class="skill-item reveal reveal-delay-1">
+          <p class="skill-name">Content &amp; SEO</p>
+          <p class="skill-quote">"I make people stop"</p>
+          <p class="skill-tools">Copywriting · Social · Semrush</p>
+        </div>
+
+        <div class="skill-item reveal reveal-delay-2">
+          <p class="skill-name">Analytics &amp; AI</p>
+          <p class="skill-quote">"I make data talk"</p>
+          <p class="skill-tools">GA4 · Semrush · N8N · Claude</p>
+        </div>
+
+        <div class="skill-item reveal reveal-delay-3">
+          <p class="skill-name">A/B Testing</p>
+          <p class="skill-quote">"I find what converts"</p>
+          <p class="skill-tools">VWO · Web · Email · Social</p>
+        </div>
+
+        <div class="skill-item reveal reveal-delay-4">
+          <p class="skill-name">Automation</p>
+          <p class="skill-quote">"I build the machine"</p>
+          <p class="skill-tools">HubSpot · Zapier · N8N</p>
+        </div>
+
+        <div class="skill-item reveal reveal-delay-5">
+          <p class="skill-name">Design</p>
+          <p class="skill-quote">"I make it beautiful"</p>
+          <p class="skill-tools">Figma · Framer · Photoshop</p>
+        </div>
+
+      </div>
+
+      <!-- demo image 2×2 grid -->
+      <div class="demo-grid reveal reveal-delay-2">
+
+        <div class="demo-cell">
+          <img src="assets/demo-tru.jpg" alt="Tru by Hilton — Email Campaign"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="demo-placeholder">
+            <p class="demo-slot-label">Tru by Hilton</p>
+            <p class="demo-slot-hint">Email campaign</p>
+          </div>
+          <span class="demo-tag">Tru by Hilton</span>
+        </div>
+
+        <div class="demo-cell">
+          <img src="assets/demo-kakoncept.jpg" alt="Ka Koncept — Instagram"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="demo-placeholder">
+            <p class="demo-slot-label">Ka Koncept</p>
+            <p class="demo-slot-hint">Instagram post</p>
+          </div>
+          <span class="demo-tag">Ka Koncept</span>
+        </div>
+
+        <div class="demo-cell">
+          <img src="assets/demo-tec.jpg" alt="TEC — Facebook Campaign"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="demo-placeholder">
+            <p class="demo-slot-label">TEC Club</p>
+            <p class="demo-slot-hint">Facebook campaign</p>
+          </div>
+          <span class="demo-tag">TEC Club</span>
+        </div>
+
+        <div class="demo-cell">
+          <img src="assets/demo-misa.jpg" alt="MISA — LinkedIn"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="demo-placeholder">
+            <p class="demo-slot-label">MISA JSC</p>
+            <p class="demo-slot-hint">LinkedIn content</p>
+          </div>
+          <span class="demo-tag">MISA JSC</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══ SECTION 4: CASE STUDIES ══ -->
+  <section id="work">
+    <div class="work-header reveal">
+      <p class="label label-gold" style="margin-bottom:14px;">Selected Work</p>
+      <h2 class="work-title">
+        Case <em>studies.</em>
+      </h2>
+    </div>
+
+    <div class="cs-list">
+
+      <!-- 01 TRU BY HILTON -->
+      <div class="cs-item reveal">
+        <div class="cs-meta">
+          <span class="cs-index">01</span>
+          <span class="cs-year">2024–2025</span>
+          <p class="cs-brand">Tru by Hilton</p>
+          <p class="cs-role">Digital Marketing</p>
+          <span class="cs-toggle">+</span>
+        </div>
+        <div class="cs-content">
+          <span class="cs-challenge-label">Challenge</span>
+          <p class="cs-challenge-text">
+            Stagnant website + no social media presence.<br>
+            <em>AI as opportunity to save time &amp; production cost.</em>
+          </p>
+          <div class="cs-body">
+            <div class="cs-body-inner">
+              <div class="cs-two-col">
+                <div class="cs-actions">
+                  <span class="cs-action-label">Action</span>
+                  <div class="cs-action-item">Analysed traveller behaviour via social listening — Agorapulse, YouNet &amp; Buzzmetric</div>
+                  <div class="cs-action-item">Redesigned website with Claude, Framer &amp; Superbase → 150% traffic increase, no CAC rise</div>
+                  <div class="cs-action-item">Weekly A/B testing on content, CTA positioning &amp; user flows to lift CTR &amp; conversions</div>
+                  <div class="cs-action-item">Created 20+ TikTok &amp; Instagram contents; automated campaigns via N8N, HubSpot &amp; Zapier</div>
+                </div>
+                <div class="cs-results">
+                  <span class="cs-result-label">Result</span>
+                  <div class="cs-result-item">5× campaign launch speed</div>
+                  <div class="cs-result-item">2K TikTok followers in 2 months</div>
+                  <div class="cs-result-item">150% web traffic increase</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 KA KONCEPT -->
+      <div class="cs-item reveal reveal-delay-1">
+        <div class="cs-meta">
+          <span class="cs-index">02</span>
+          <span class="cs-year">2024–2025</span>
+          <p class="cs-brand">Ka Koncept</p>
+          <p class="cs-role">Business Growth Intern</p>
+          <span class="cs-toggle">+</span>
+        </div>
+        <div class="cs-content">
+          <span class="cs-challenge-label">Challenge</span>
+          <p class="cs-challenge-text">
+            Stagnant sales for high-end niche perfume brands during peak seasons.<br>
+            <em>Introducing a 400-year-old heritage brand to a market with zero awareness.</em>
+          </p>
+          <div class="cs-body">
+            <div class="cs-body-inner">
+              <div class="cs-two-col">
+                <div class="cs-actions">
+                  <span class="cs-action-label">Action</span>
+                  <div class="cs-action-item">Analysed historical sales data to identify consumer pain points &amp; retailer performance gaps</div>
+                  <div class="cs-action-item">Pivoted strategy: introduced Travel-Size Discovery Sets (10–20ml) instead of full-size bottles</div>
+                  <div class="cs-action-item">Enhanced unboxing with brand merchandise, artistic postcards &amp; educational scent guides</div>
+                  <div class="cs-action-item">Hosted weekly livestreams to educate on brand heritage &amp; offer exclusive promotional deals</div>
+                  <div class="cs-action-item">Executed O2O campaign culminating in a multisensory showcase with National Academy of Music</div>
+                </div>
+                <div class="cs-results">
+                  <span class="cs-result-label">Result</span>
+                  <div class="cs-result-item">+50% sales revenue vs previous year</div>
+                  <div class="cs-result-item">+20% brand mentions &amp; community engagement</div>
+                  <div class="cs-result-item">30% on-site conversion at launch event</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 MISA JSC -->
+      <div class="cs-item reveal reveal-delay-2">
+        <div class="cs-meta">
+          <span class="cs-index">03</span>
+          <span class="cs-year">2022–2023</span>
+          <p class="cs-brand">MISA JSC</p>
+          <p class="cs-role">Digital &amp; Brand Marketing</p>
+          <span class="cs-toggle">+</span>
+        </div>
+        <div class="cs-content">
+          <span class="cs-challenge-label">Challenge</span>
+          <p class="cs-challenge-text">
+            Significant traffic decline during critical Q4.<br>
+            <em>Lack of engagement between brand and existing customer base.</em>
+          </p>
+          <div class="cs-body">
+            <div class="cs-body-inner">
+              <div class="cs-two-col">
+                <div class="cs-actions">
+                  <span class="cs-action-label">Action</span>
+                  <div class="cs-action-item">Full technical SEO audit with dev team; segmented keywords into High-Conversion &amp; High-Traffic clusters</div>
+                  <div class="cs-action-item">Built content roadmap, managed contributors to produce SEO-optimised articles from data insights</div>
+                  <div class="cs-action-item">Executed backlink management &amp; verification via Google Analytics to boost domain authority</div>
+                  <div class="cs-action-item">Launched multi-channel campaign: customer interviews, success blogs &amp; social discussions</div>
+                  <div class="cs-action-item">Organised 2 large-scale branding &amp; networking events to reconnect brand with users</div>
+                </div>
+                <div class="cs-results">
+                  <span class="cs-result-label">Result</span>
+                  <div class="cs-result-item">+180% website engagement</div>
+                  <div class="cs-result-item">10,000+ social visits &amp; 200+ qualified leads / 2 months</div>
+                  <div class="cs-result-item">2 events × 500+ participants, 30% new customer acquisition</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 TEC CLUB -->
+      <div class="cs-item reveal reveal-delay-1">
+        <div class="cs-meta">
+          <span class="cs-index">04</span>
+          <span class="cs-year">2021–2023</span>
+          <p class="cs-brand">TEC Club</p>
+          <p class="cs-role">Head of Communication</p>
+          <span class="cs-toggle">+</span>
+        </div>
+        <div class="cs-content">
+          <span class="cs-challenge-label">Challenge</span>
+          <p class="cs-challenge-text">
+            Sourcing high-quality startup projects &amp; increasing applicant volume in a competitive landscape.<br>
+            <em>Maintaining motivation for a young team balancing life and professional responsibilities.</em>
+          </p>
+          <div class="cs-body">
+            <div class="cs-body-inner">
+              <div class="cs-two-col">
+                <div class="cs-actions">
+                  <span class="cs-action-label">Action</span>
+                  <div class="cs-action-item">Analysed past participant behaviour to pivot content strategy &amp; messaging</div>
+                  <div class="cs-action-item">Built &amp; nurtured a community of young entrepreneurs across dedicated Facebook groups</div>
+                  <div class="cs-action-item">Partnered with 20+ KOLs in the startup ecosystem &amp; major press outlets to amplify reach</div>
+                  <div class="cs-action-item">Led 1-on-1 sessions aligning individual career goals with departmental tasks</div>
+                </div>
+                <div class="cs-results">
+                  <span class="cs-result-label">Result</span>
+                  <div class="cs-result-item">1,300+ participants, 40+ high-potential startup projects</div>
+                  <div class="cs-result-item">45,000 combined community followers</div>
+                  <div class="cs-result-item">30% fanpage follower growth</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 EMPOWHER -->
+      <div class="cs-item reveal reveal-delay-2">
+        <div class="cs-meta">
+          <span class="cs-index">05</span>
+          <span class="cs-year">2024</span>
+          <p class="cs-brand">EmpowHer Tech</p>
+          <p class="cs-role">Strategy &amp; Development</p>
+          <span class="cs-toggle">+</span>
+        </div>
+        <div class="cs-content">
+          <span class="cs-challenge-label">Challenge</span>
+          <p class="cs-challenge-text">
+            Bridging the gender gap and lack of motivation for young women to pursue tech careers.<br>
+          </p>
+          <div class="cs-body">
+            <div class="cs-body-inner">
+              <div class="cs-two-col">
+                <div class="cs-actions">
+                  <span class="cs-action-label">Action</span>
+                  <div class="cs-action-item">Collaborated with industry speakers to design a hybrid curriculum blending hard &amp; soft skills</div>
+                  <div class="cs-action-item">Developed "Skill-Bridging" workshops &amp; networking events for gender balance in tech</div>
+                  <div class="cs-action-item">Launched "In-company Project" — real-world tech work exposure for participants</div>
+                  <div class="cs-action-item">Used Sphinx Analytics to survey 1,000 students &amp; refine programme initiatives</div>
+                </div>
+                <div class="cs-results">
+                  <span class="cs-result-label">Result</span>
+                  <div class="cs-result-item">60% increase in project satisfaction</div>
+                  <div class="cs-result-item">100% success rate establishing basic tech literacy</div>
+                  <div class="cs-result-item">45% of participants employed in tech within 6 months</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══ SECTION 5: ABOUT ══ -->
+  <section id="about">
+    <div class="about-photo">
+      <img src="assets/about.jpg" alt="Nguyen Hanh" />
+    </div>
+    <div class="about-text">
+      <span class="section-num about-num">05</span>
+      <blockquote class="about-quote">
+        "AI is a tool.<br>
+        The power is still<br>
+        in the creator's hands."
+      </blockquote>
+      <p class="about-body">
+        I'm an international marketer who bridges strategy and execution.
+        From SEO audits at MISA to luxury brand launches at Ka Koncept,
+        from hospitality marketing at Tru by Hilton to building women's
+        tech communities at EmpowHer — I show up, figure it out, and
+        deliver results you can put in a slide deck.
+      </p>
+      <p class="about-location">Currently based in Lyon, France. Open to global roles.</p>
+      <p class="about-langs">🇻🇳 Vietnamese &nbsp;·&nbsp; 🇫🇷 French &nbsp;·&nbsp; 🇬🇧 English</p>
+    </div>
+  </section>
+
+
+  <!-- ══ SECTION 6: TOOLS ══ -->
+  <section id="tools">
+    <span class="section-num" style="position:absolute;top:40px;left:40px;opacity:0.06;font-family:var(--serif);font-weight:300;font-size:180px;line-height:1;pointer-events:none;">06</span>
+    <div class="tools-header reveal">
+      <p class="label label-gold" style="margin-bottom:14px;">Toolkit</p>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.5vw,52px);color:var(--paper);line-height:1.1;">
+        Every tool I use,<br>
+        <em style="font-style:italic;color:var(--red);font-weight:300;">wielded with purpose.</em>
+      </h2>
+    </div>
+
+    <div class="tools-rows">
+      <div class="tool-row reveal">
+        <span class="tool-cat">ADS</span>
+        <div class="tool-pills">
+          <span class="pill">Google Ads</span>
+          <span class="pill">Meta Ads</span>
+          <span class="pill">TikTok Ads</span>
+        </div>
+      </div>
+      <div class="tool-row reveal reveal-delay-1">
+        <span class="tool-cat">SEO</span>
+        <div class="tool-pills">
+          <span class="pill">Semrush</span>
+          <span class="pill">ScrapingBee</span>
+          <span class="pill">Agorapulse</span>
+          <span class="pill">Buzzmetric</span>
+          <span class="pill">GA4</span>
+        </div>
+      </div>
+      <div class="tool-row reveal reveal-delay-2">
+        <span class="tool-cat">AUTOMATION</span>
+        <div class="tool-pills">
+          <span class="pill">HubSpot</span>
+          <span class="pill">N8N</span>
+          <span class="pill">Zapier</span>
+          <span class="pill">QuickBook Intuit</span>
+        </div>
+      </div>
+      <div class="tool-row reveal reveal-delay-3">
+        <span class="tool-cat">DESIGN</span>
+        <div class="tool-pills">
+          <span class="pill">Figma</span>
+          <span class="pill">Framer</span>
+          <span class="pill">Photoshop</span>
+          <span class="pill">Illustrator</span>
+          <span class="pill">Canva</span>
+        </div>
+      </div>
+      <div class="tool-row reveal reveal-delay-4">
+        <span class="tool-cat">AI</span>
+        <div class="tool-pills">
+          <span class="pill">Claude</span>
+          <span class="pill">ChatGPT</span>
+          <span class="pill">Gemini</span>
+          <span class="pill">Weavy AI</span>
+          <span class="pill">Higgsfield</span>
+        </div>
+      </div>
+      <div class="tool-row reveal reveal-delay-5">
+        <span class="tool-cat">ANALYTICS</span>
+        <div class="tool-pills">
+          <span class="pill">Google Analytics 4</span>
+          <span class="pill">Visual Studio</span>
+          <span class="pill">Sphinx</span>
+          <span class="pill">VWO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ SECTION 7: CONTACT ══ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-heading reveal">
+        <span class="contact-sans">Let's build</span>
+        <span class="contact-script">something that works.</span>
+      </div>
+      <p class="contact-sub reveal reveal-delay-1">
+        Available for full-time roles &amp; freelance projects globally.
+      </p>
+      <div class="contact-details reveal reveal-delay-2">
+        <div class="contact-line">
+          <span class="contact-label">Email</span>
+          <a href="mailto:hanhnn.work28@gmail.com" class="contact-value">hanhnn.work28@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">(+33) 745 107 885</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Paris, Lyon, France</span>
+        </div>
+      </div>
+      <div class="contact-avatar reveal reveal-delay-3">
+        <img src="assets/about.jpg" alt="Nguyen Hanh" />
+        <p class="contact-sign">Nguyen Nguyen Hanh</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div id="lightbox">
+    <button id="lb-close">✕</button>
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+  <script>
+    // ── Lightbox for demo images ──
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lb-img');
+    const lbClose = document.getElementById('lb-close');
+
+    document.querySelectorAll('.demo-cell img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; };
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    // ── Case study accordion ──
+    document.querySelectorAll('.cs-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.cs-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Counter animation ──
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        // ease out quart
+        const ease = 1 - Math.pow(1 - progress, 4);
+        const value = Math.floor(ease * target);
+        el.textContent = (target >= 1000
+          ? value.toLocaleString()
+          : value) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && e.target.dataset.target) {
+          animateCounter(e.target);
+          counterObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.count-up').forEach(el => counterObserver.observe(el));
+  </script>
+
+</body>
+</html>
